@@ -1,0 +1,51 @@
+PASS Migrates an existing single favourite route
+PASS Can save 2 stops and 2 routes at one stop
+PASS Pinning the same line twice is idempotent
+PASS Removing a route preserves other routes
+PASS Removing a stop preserves another stop and its settings
+PASS Favorite list shows active check, alias, routes and count
+PASS Rename menu stores favorite name with compatible storage key
+PASS Restore original favorite name without deleting other settings
+PASS Selecting a favorite returns to start and saves stop request
+PASS Manual stop stays selected after closing settings
+PASS Opening fresh selects nearest saved stop, then retains it
+PASS GPS failure clears search state and keeps chosen stop
+PASS GPS timeout clears locating
+PASS GPS API exception clears locating
+PASS No favorites opens explicit onboarding
+PASS GPS permission failure in nearby menu is readable
+PASS Nearby GPS timeout can be dismissed
+PASS Correct line AND direction among multiple favorites
+PASS Unsorted rows choose earliest and correct next same-line departure
+PASS Cancelled trips including no pickup are visible to reminder logic, not selected
+PASS Malformed rows and past departures do not corrupt board
+PASS No favourite in searched pages does not claim no service
+PASS Search next page when favourite is missing
+PASS Paging is capped at three and repeated cursor stops
+PASS Oversized answer retries with four rows
+PASS Old callback cannot replace manually selected stop
+PASS Concurrent requests are throttled and time out safely
+PASS Each favourite gets its own offline cache
+PASS Old version cache still loads for same stop
+PASS Expired or wrong-route cache is rejected
+PASS No connection preserves only unexpired cached ride and marks it stale
+PASS Walk advice boundaries clearly separate bus and personal departure
+PASS Stale data never produces personal departure advice
+PASS Unknown or distant GPS does not assume preset walking time
+PASS Fresh plausible distance permits estimated walking advice
+PASS At-stop confirmation is temporary and changes countdown type
+PASS Main screen shows favorite, destination, next bus and full platform text
+PASS Active alarm is visible, including other-stop alarm
+PASS Route menu only offers future reminder times
+PASS Reminder changes only for the same trip ID
+PASS Cancelled exact trip cancels alarm
+PASS When Garmin rejects reschedule old alarm stays intact
+PASS All OV labels and stable train category
+PASS Long destination wraps or truncates without losing rest of interface
+PASS All new menu/view methods parse in JavaScript subset
+PASS Countdown text uses integer minutes and personal vs vehicle distinction
+PASS Cancellation is displayed when no valid favorite remains
+PASS Countdown tap puts reminder actions first
+PASS Departure list shows actual rides before management actions
+
+49 passed, 0 failed. Mocked source tests only; Garmin SDK/hardware not tested.
