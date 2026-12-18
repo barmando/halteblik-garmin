@@ -1,0 +1,107 @@
+HALTEBLIK 3.1.1 - testversie voor Garmin Venu 4 41 en 45 mm
+
+BIJWERKEN OP DEZELFDE WINDOWS-PC
+1. Pak de ZIP volledig uit in een nieuwe map. Bewaar de werkende vorige versie.
+2. Start Bouw.cmd. Kies A (41 mm) of B (45 mm).
+3. Kopieer NA een geslaagde build build\Halteblik-venu445mm.prg (of de 41 mm
+   variant) naar GARMIN\APPS. Overschrijf dezelfde bestandsnaam. Verwijder
+   de oude app niet eerst. De app-ID, bestandsnaam en lokale sleutel blijven
+   hetzelfde, zodat bestaande favorieten en instellingen behouden kunnen blijven.
+4. Ontkoppel het horloge. Open Halteblik met Garmin Connect verbonden.
+
+IN EEN BLIK
+- Bovenaan: actieve halte. Een ster betekent dat de halte een favoriet is.
+- Daaronder: vervoerslijn en bestemming. Lange namen kunnen op twee regels.
+- Groot in het midden: tijd tot de rit OF tijd tot je zelf moet vertrekken.
+  Het label onder de cijfers vertelt welke tijd je ziet.
+- Oranje NU vertrekken: je vertrekbuffer is aangebroken. Rood: mogelijk te laat.
+  Geel: maak je klaar. Groen/themakleur: nog tijd. Grijs: oude gegevens.
+- Onder: vertrektijd, perron/spoor en volgende rit of actieve herinnering.
+- Een ~ voor de tijd betekent dienstregeling, niet live. Kijk bij Details
+  (tik op de vertrektijd) voor de precieze status en eventuele vertraging.
+- Tik bovenaan of links onder op Haltes: favorieten. Tik rechts onder op Ritten:
+  alle ritten. Tik op het lijnnummer: ritten. Tik op het grote getal: herinnering.
+- Vegen links/rechts: ritten/favorieten. Omhoog: menu. Omlaag: vernieuwen.
+- Instellingen: drie lettergroottes, drie thema's, buffer, vertrektrilling.
+
+FAVORIETEN
+1. Haltes > + Halte toevoegen. Zoek via GPS en kies een halte.
+2. Tik een gewenste rit aan > Vaste lijn toevoegen. Halte, lijn, richting en
+   vervoerssoort worden bewaard. Je gaat terug naar het startscherm.
+3. Voeg eventueel meer lijnen toe via Ritten. Maximaal 20 haltes en 8 lijnen
+   per halte. De eerste toekomstige rit van je vaste lijnen verschijnt.
+4. Haltes toont het aantal favorieten, de actieve keuze (vinkje), de eerste
+   vaste lijn/richting en +N voor extra lijnen.
+5. Haltes > Deze halte beheren: naam (Thuis, Werk, School, Station, Overig),
+   vaste lijnen, looptijd, verwijderen of alle ritten.
+6. Bij opnieuw openen zoekt GPS de dichtstbijzijnde favoriet. Tot de GPS-fix
+   blijft de laatst gekozen favoriet in beeld. Zonder fix blijft die keuze.
+   Tik een andere favoriet aan om direct te wisselen. Die keuze blijft staan
+   tijdens dezelfde app-sessie. Met Automatisch kiezen start je GPS-selectie.
+   Een nieuwe installatie zonder favorieten vraagt eerst om een halte.
+
+LOOPTIJD EN HERINNERINGEN
+- Per halte: stel een vaste geschatte looptijd in; buffer standaard 2 minuten.
+  Dit is geen routeplanner of gemeten wandeltijd. Bij recente GPS controleert
+  Halteblik slechts of de afstand ongeveer verenigbaar is met de schatting.
+- Bij ontbrekende GPS of onwaarschijnlijke afstand: geen automatisch loopadvies.
+  Tik het getal of de vertrektijd aan > Ik vertrek vanaf vaste plek om de
+  handmatige schatting te bevestigen voor deze app-sessie. Kies Ik ben bij de
+  halte om tijdelijk alleen de rit-aftelklok te zien. Bij een andere halte
+  wordt deze bevestiging gewist.
+- Tik op het grote getal: kies 1, 3, 5, 10 of 15 minuten vooraf of (als
+  ingesteld) het geschatte vertrekmoment. Eén actieve herinnering tegelijk.
+- Een actieve melding staat onder de vertrektijd; via Menu > Herinnering
+  kun je hem bekijken of wissen.
+- Tijdens het gebruik kan Halteblik een herinnering aanpassen als een verse
+  realtime rit hetzelfde trip-ID heeft en de vertrektijd verandert. Bij een
+  bekende annulering wordt de melding verwijderd. Garmin kan een nieuwe
+  planning weigeren; dan blijft de oude melding staan. Zonder passende
+  realtime informatie of met gesloten app is de melding een vaste tijd.
+- Garmin beheert achtergrondmeldingen; exact tijdstip/trilling is niet
+  gegarandeerd. Vertrouw niet uitsluitend op een horlogemelding.
+
+OV EN BRONNEN
+Hetzelfde vertrekbord ondersteunt in beginsel bus, trein, metro, tram en
+veerboot, voor zover de Nederlandse OpenOV-feed deze ritten bevat. De lokale
+halte-index bevat 17.133 vermeldingen. Er is geen route- of overstapplanner.
+Niet alle ritten hebben realtime gegevens. GPS blijft op het horloge; de
+haltecode gaat via Garmin Connect naar de API.
+- Bij een ontbrekende vaste lijn zoekt de app tot drie pagina's door; bij
+  grote antwoorden valt hij terug op kleinere pagina's. Ritten biedt ook
+  Latere ritten. Een ontbrekende rit is geen bewijs dat er niets rijdt.
+- Offline: per favoriete halte wordt de laatst opgehaalde toekomstige rit
+  maximaal tien minuten bewaard, gemarkeerd als oud. Geen loopadvies of
+  nieuwe herinneringen vanuit verouderde gegevens.
+- Haltegegevens: https://gtfs.ovapi.nl/nl/ en https://data.ndovloket.nl/haltes/
+- Vertrektijden: https://transitous.org/sources/ - OpenOV en overige bronnen.
+- Kaartgegevens: (c) OpenStreetMap-bijdragers.
+Transitous: uitsluitend persoonlijk, licht, niet-commercieel prototypetesten.
+Voor publicatie: broncode openbaar maken en voldoen aan hun voorwaarden.
+Een eventuele betaalde uitgave of donatiemodel is nog niet geregeld.
+Zie https://transitous.org/api/.
+
+TESTSTATUS
+49 geautomatiseerde tests slagen. Deze voeren vertaalde delen van de echte
+Monkey C-broncode uit met nagebootste Garmin-functies in Node.js. Zij toetsen
+onder andere favorieten, GPS-fallback, cache, selectie, annuleringen,
+paginering, vertrekadvies en de logica voor herinneringen. Zij vervangen
+GEEN compilatie met de officiële SDK en GEEN hardwaretest. De SDK en Venu 4
+zijn hier niet beschikbaar. De schermvoorbeelden zijn illustratief, met
+fictieve ritten, benaderde fonts en een benaderde native favorietenlijst.
+Zie tests/TESTRESULTATEN.txt. Optioneel: node tests/test.cjs (Node.js vereist
+alleen voor deze tests, niet om de Garmin-app te bouwen).
+
+TESTEN OP HET HORLOGE
+- Compilatie: Bouw.cmd, B; bij fout de volledige compilertekst bewaren.
+- Start met minimaal twee favoriete haltes; kijk of GPS de juiste kiest.
+- Wissel handmatig; ga naar Instellingen en terug. Keuze moet blijven.
+- Voeg twee lijnen toe aan dezelfde halte, wis er één; andere blijft staan.
+- Controleer grote letters en lange bestemmingen, ook in Extra groot.
+- Test GPS uitval, telefoonverbinding weg, en opnieuw verbinden.
+- Test op een druk station en een trein- of tramhalte.
+- Test een herinnering met voldoende marge, ook terwijl app gesloten is.
+Nog niet geïmplementeerd: zoeken op naam, meertalige interface, extra Garmin-
+modellen, meerdere gelijktijdige meldingen, live updates bij gesloten app.
+
+Reparatie 3.1.1: alias is een gereserveerd Monkey C-woord. De functie heet nu stopDisplayName en de menuactie renameStop. Opslagsleutels blijven identiek, zodat bestaande favorietnamen behouden blijven. De echte Garmin-compilatie moet lokaal worden uitgevoerd.

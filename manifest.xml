@@ -1,0 +1,7 @@
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+<iq:application id="12f98c52d3844ad48f55b91ecd19886d" type="watch-app" name="@Strings.Name" entry="HalteApp" launcherIcon="@Drawables.Icon" minApiLevel="5.1.0">
+<iq:products><iq:product id="venu441mm"/><iq:product id="venu445mm"/></iq:products>
+<iq:permissions><iq:uses-permission id="Positioning"/><iq:uses-permission id="Communications"/><iq:uses-permission id="Background"/><iq:uses-permission id="Notifications"/></iq:permissions>
+<iq:languages><iq:language>dut</iq:language><iq:language>eng</iq:language></iq:languages>
+<iq:barrels/>
+</iq:application></iq:manifest>

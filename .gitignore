@@ -1,0 +1,27 @@
+# Build products and private signing credentials
+build/
+bin/
+*.prg
+*.iq
+*.der
+*.pem
+*.p12
+*.pfx
+*.key
+.env
+.env.*
+*.class
+*.log
+.vscode/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+*.jks
+*.keystore
+developer_key*
+*.mbc
+*.mir
+*.mcgen
+*.debug.xml
+*.zip
